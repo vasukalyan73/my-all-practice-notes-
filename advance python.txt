@@ -1,0 +1,706 @@
+ 					ADVANCED PYTHON
+
+		DEFINITION AND USEGE
+the  WRITELINES method writes the list items to the file.
+where the texts will be inserted depends on the file mode and stream position 
+"a" The text will be inserted at the current file stream position, default at the end of the file.
+"w"; the file is emptied before the texts are inserted at the current file stream position, default 0.
+
+ BINARY FILES:
+ 
+it is a collection of data in the form of bytes 
+-->ex: images, videos, etc
+
+syntax:
+f=open("file path/filename", "rb")
+for i in f :
+    print(i)
+f.close()
+
+
+WRITE()  IN BINARY FILES
+-----------------------------------
+
+SYNTAX
+ f= open("<file name >","wb")
+
+
+CSV FILES :
+----------------
+
+
+-->   CSV stands for comma seperated files.
+--> csv  is just like a text file,in a human  readable format whichis extensively used  to store tabular data in a spreadsheets(exel) of database.
+--> the separator character of csv files are called a delimeter.
+--> Default delimeter is comma(,).
+
+
+features of csv files.
+------------------------
+
+-->it is used  for  storing tabular kind of data in a spreadsheet or databases.
+-->  each lines of files are records 
+-->  each records consists of fields sepereted by commas(delimetar).
+
+
+ADVANTAGES OF CSV FILES.
+----------------------------------------
+
+--> these are easier to create.
+--> easy to export(send) and import(receive )data for spreadsheets and databses.
+--> can handle large amount of data.
+
+
+PYTHON CSV MODES:
+------------------------------
+
+
+-->  CSV modes provides two types of object.
+
+READER:
+--------------
+--> to read from the csv files
+
+WRITER:
+--------------
+
+--> to write in to the csv files.
+
+to use csv modules in our programs we have to use.
+
+
+                          IMPORT CSV STATEMENT.
+
+opening and closing csv files.
+
+@   OPEN A CSV FILE:
+
+      F=OPEN("FILENAME.CSV","r")
+     SIMILAR T
+
+
+
+
+
+
+
+
+WRITING A CSV FILE 
+
+
+CSV.writer() 			returns a writer object which write a data into csv files
+
+<writer object>.writerow()            writes one row of data on to writer object
+
+<writer object>.writerows()          write multipli row on to the writer objects
+
+
+
+roles of  csv .writer()
+
+
+-->   the csv.writer() function returns a writer object that converts the user's data into delimated string.
+-->   this string can later be used to write into csv files using the writerow() function or writerows() functions.
+
+
+TO CREATE CSV FILE IN PYTHON 
+----------------------------------------------
+
+import csv
+f=open("pk.csv","w",newline='')
+ap=csv.writer(f)
+ap.writerow(["id","name","add","loc"])
+h=[]
+a=int(input('enter the num : '))
+for i in range(1,a+1):
+    id=int(input('enter the id : '))
+    n=input('enter the name : ')
+    ad=input('enter the add : ')
+    l=input('neter the loc : ')
+    p=[id,n,ad,l]
+    h.append(p)
+for k in h:
+    ap.writerow(k)
+f.close()
+
+
+TO READ THAT LINES 
+-------------------------------
+
+
+import csv
+f=open("pk.csv","r",newline='')
+ap=csv.reader(f)
+for i in ap:
+    print(i)
+f.close()
+
+
+
+JSON (JAVA SCRIPT OBJECT NOTATION )
+---------------------------------------------------------
+
+
+JSON is a syntax for string and exchinging data similar to xml,
+ 
+  --> It is mainly used for string and transfering data between the client and the server.
+ --> json is text,written with java script object notation.
+--> python  too supports json with a built-in package called json 
+
+
+     JSON VS XML
+     ---------------------
+ 
+JSON 								XML
+{
+	"NAME":"KALYAN"                           <NAME> KALYAN</NAME>
+	"ADD":"MUMBAI"				<ADD>MUMBAI</ADD>
+}
+
+
+IMPORT JSON.
+
+CONVERTING PYTHON TO JSON
+--------------------------------------------
+
+If you hava a python object you can parse that to json using  json.dumps()
+		import json
+	d={  
+	'course_name':'python '
+	'fees'=123
+	}
+
+	f=json.dumps(d)
+	# result will be string forment
+	
+  
+EX:
+
+   P-->J
+
+import json
+a={"pavan":1,"kayan":2,"vasu":6,"vpk":1,"python":True}
+pk=json.dumps(a)
+print(pk,type(pk))
+
+
+
+EX 2:
+   J-->P
+
+
+        import json
+        a='{"pavan":1,"kayan":2,"vasu":6,"vpk":1,"python":"True"}'
+        pk=json.loads(a)
+        print(pk,type(pk))
+
+
+
+PICKLING
+---------------
+
+--> TI IS A PROCESS OF CONVERTING A PYTHON OBJECT FILE INTO A BYTI STREAM.
+--> IT  is also called as serialization, marshalling, falttering.
+ 
+--> the main use of  this is to transfer python ob\
+
+
+
+
+
+\]jects from one server/ system/application into another.
+
+
+	python object ------------------> pickle--------------> byte streem
+
+-->  pickling can have any extension.
+-->  to usepickle we have a inbuilt module packle and we will have to import packle module import packle.
+-->  it is advisible not to unpickle data received form unitrusted sources as they have security threats.
+-->  pickle module has no way to identify these threats or malicious
+
+
+
+	DATA,AND THIS IS A DISADVANTAGE OF PACKLE MODULE.
+            
+
+ADVANTAGES:
+-------------------
+
+	--> comes handy to save complicated data
+              --> easy to use, lighter and doesn't require several lines of code.
+              --> the pickled file generated is not easily readable and thus provide some securiry.
+
+DIS ADVANTAGES:
+-------------------------
+
+	--> languages other than python may not able to reconstruct packled python object. 
+              --> risk of unpickling data from malicious sources.
+
+	
+	WE HAVE 4 FUNCTIONS PRESENT IN PACKLE MODULE.
+	-----------------------------------------------------------------------------
+
+1. DUMP(): --> PY OBJECT -->byte streams(stores into file).
+
+2. Dumps():--> py object --> byte -- streams.
+
+,3. load():--> byte-streams
+
+EX:
+ import pickle
+p='python is a oldest language'
+l=open("kalyan.abc","wb")
+b=pickle.dump(p,l)
+print('pickling is done ')
+l.close()
+'''a=pickle.loads(b)
+print(a)'''
+f=open("kalyan.abc","rb")
+unp=pickle.load(f)
+print(unp)
+f.close()
+
+
+         LAMBDA
+       ---------------
+
+lambda is a keyword which  is used to perfoorm some small operation is python . 
+--> lambda is an  anonymous function (it is not having any name )
+--> because of the above reason we will store the address of lambda
+finction into a avariable and that variable  going to act as a  function name .
+
+
+SYNTAX :
+
+		VAR=LAMBDA ANG1.ARG2,ARG3..........ARGN : EXPRESSION 
+
+
+EX:
+	pk=lambda a,b : a+b
+	
+	print(pk(5,7)
+	
+	o/p
+	
+	13
+
+q) write a program to check wether given charector string or not ?
+  
+   # k='hai'
+c=lambda e : e in 'hai'
+print(c(input('enter the char :')))
+	
+q1) write a program to prodect of min 3 num and max 5 num ?
+
+t=lambda a,s,d,f=1,g=1:a*s*d*f*g
+
+print(t(1,2,3,4,5))
+
+q2) WAP to the entered char is specal char or not ?
+
+     p=lambda a:not('a'<=a<='z' or 'A'<=a<='Z' or '0'<=a<='9')
+     print(p('%'))
+
+q3) to cheak wether entered value is collection or not ?
+
+h=lambda st:type(st) in (str,tuple,dict,list,set)
+print(h(['kalyan',1,2,4]))
+
+q4) to check vether positive or negative number ?
+
+pk=lambda a:a>0
+print(pk(int(input('enter the num  :'))))
+
+
+q5) find the sume  of min 3 num max 5 num ?
+  pk=lambda a,b,c,d=0,e=0: a+b+c+d+e
+  print(pk(1,2,3))
+
+	
+ 		MAP FUNCTION 
+		----------------------
+
+--> map is a funvtion which is used to prtform some specific operation on each  and  every value stored inside an input collection .
+ syntax
+	var=map(fname,collection)
+--> map function will create an output collection and the address  of uotput collection will get stored into an out put variable.
+-->is we print  the optput  variable we will get the address of an out put collection  (since ot is not   aspecific structure to display the  values).
+--> to get the out put values on the screen typecasting  is required (list or tuple)
+
+ex:
+
+def fact(n,f=1):
+    for i in range(1,n):
+        f*=i
+    return f
+print(fact(5))
+    
+pk=map(fact,[1,2,3,4,5])
+print(list(pk))
+
+q)   inp =  [23,45,67,89,189,76]
+
+def rev(n,out=0):
+    while n>0:
+	t = n%10
+        out=(out*10)+t
+        n//=10
+    return out
+
+print(rev(25))
+res=map(rev,[23,45,67,89,189,76])
+print(list(res))
+
+
+out put=[5, 9, 13, 17, 18, 13]
+
+
+q2)write a programme  squer of prasent in the range of 1 to 100?
+ex1:
+
+def sqr(n=0):
+    p=[]
+    for i in range(1,100+1):
+        n=i**2
+        p+=[n]
+    return p
+print(sqr())
+
+ex 2: 
+
+pk=map(lambda a:a**2,range(1,101))
+print(list(pk))
+
+
+
+
+q3) WAP to add 10 for all the num 30 to 100?
+
+s=map(lambda a:a+10,range(30,100))
+print(list(s))
+
+
+
+FILTER FUNCTION :
+----------------------------
+
+Filter is a function which is used to filter out all the collection by getting only the recquired values.
+	
+	syntax:
+		var=filter(fname,collection)
+		
+		--> where function shoud return either true of false 
+		--> in filter function we will have to typecast to get the desired result on the screen 
+
+
+q) WAP  to fetch all the multiple of 9 from the range 1 to 100 in decending orded?
+  		
+		def multiple_9():
+
+		    for i in range(1,100+1):
+			if i%9==0:
+			    i
+			
+
+		    
+
+
+
+					ITERATORS
+
+--> IT is a precess of travelling through tha sequence by getting thei values one by one and the finction used to perform interation used is called  as a iterator.
+
+--> to perform iteration process we have two inbuilt functions 
+
+
+user defined  iterators :-
+-----------------------------
+
+in python we can create our own iterators by using two magic motheds. 
+	1). __iter__
+	2).__next__
+
+syntax:
+
+
+
+
+ex:
+
+class nat:
+    def __init__(self,v):
+        self.v=v
+    def __iter__(self):
+        self.i=1
+        return self
+    def __next__(self):
+        if self.i<=self.v:
+            res=self.i
+            self.i+=1
+            return res
+        raise StopIteration
+pk=nat(100)
+print(list(pk))
+
+ ex:1
+
+
+
+p=filter(lambda a:a%2==0,range(1,101))
+print(list(p))
+#print(list(range(0,101,9)))
+a=[1,2,3,4,5,6]
+pk=iter(a)
+print(pk)
+print(next(pk))
+print(next(pk))
+print(next(pk))
+print(next(pk))
+print(next(pk))
+print(next(pk))
+
+ex 2)
+
+
+'''class natural:
+    def __init__(self,v):
+        self.v=v
+    def __iter__(self):
+        self.i=1
+        return self
+    def __next__(self):
+        if self.i<=self.v:
+            res=self.i
+            self.i+=1
+            return res
+
+        raise StopIteration
+pk=natural(100)
+print(list(pk))'''
+
+q) create a user defiened range function using  itaretors ?
+
+
+class new:
+    def __init__(self):
+        self.s=int(input('enter the stating value :'))
+        self.e=int(input('enter the ending value  :'))
+        self.u=int(input('enter the updation  :'))
+    def __iter__(self):
+        self.i=self.s
+        return self
+    def __next__(self):
+        if self.i<=self.e:
+            pk=self.i
+            self.i+=self.u
+            return pk
+        raise StopIteration
+lp=new()
+print(list(lp))
+
+
+GENARATORS :
+	GENARATOR is a function which is used to generate the sequence of 
+	elements with the help of  ' yield ' key word.
+YIELD :
+	
+--> YIELD  is  akeyword which is used to make the control come out from  the function  by  
+pausing the current execution by store the value into result variable then it will go  to the same 
+function to execute the next instruction to the result.
+
+--> if we use yield  keyword inside the function then the function is going to  act as generator function 
+--> the result should be stored inside the variable from genatetor  function which will be having the address of output collection .
+
+-->  to het the out put here also we   will have to type cast to required data type
+
+
+
+
+				EXCEPTION HANDLING 
+
+
+			          {  
+				     1.   compailar error / syntax error 
+		                                  2.   logical error 
+		                                  3.   runtime error 
+				  }
+
+
+	exception (Error):
+	 		 it is an un authorised  event which will be arised while executing the program and  which will stop the flow of execution 
+			--> apart from syntax errors all other errors are called as exceptions. 
+
+EXCETION HANDLING :
+-------------------------------
+
+
+			--> IT IS A phenomenol  handling exeception where we can run the code  without  getting any exceptions . 
+			--> in python exceptions can be handlied by  'try' and ' except'  katwords, where try 
+			     blocks consist of proglem statements , except consists of  solutions for the  above problems 
+
+			-->exceptin handling is classified into three types 
+				
+				1. spesific exception 
+				2. generic     "
+				3. default      "
+	
+1.specific exception :
+	--> it si a type of exception handling ,where we can use this  only   if we know the type of error. 
+	--> for a asingle try block we can fave 'n ' number of except blocks. 
+		syntax :
+			
+				try :
+						probulams 
+						statements 
+
+				except <specific  Exception>:
+
+						solution 
+						statements
+
+		                  
+
+try :
+	a= int(input('enter the a :'))
+	b=int(input('enter the b :'))
+	print(a/b)
+except ZeroDivisionError:
+	print('stupid you entered 0 for dinominator')
+
+print('******')
+print('tata bye bye  take care' )
+
+out put :
+1.
+
+     12
+     4
+     3.0
+
+     ******
+     tata bye bye  take care
+
+
+2.
+
+	12
+	0
+	stupid you entered 0 for dinominator
+	******
+	tata bye bye  take care
+
+2. GENERIC EXCEPTION :
+
+	--> THIS IS THE TYPE OF EXCEPTION HANDLING WHERE IT IS CAPABLE OF HANDILING ALL  THE  kind of exceptions except hardware interrupt or keyboard interrupt. 
+	--> when we don't know the type of error then we can use generic  exception handling . 
+	 syntax:
+			try:
+				problem 
+				statement
+
+			except <Exception>:
+
+				solution 
+				statement 
+
+3. DEFAULT EXCEPTION HANDLING 
+	--> it si an exception  handling process where it is capable of handling all teh type of exceptions
+	syntax:
+			try:
+				problem ,statementrs
+\			except:
+				solution ,statements
+NOTE:
+	if conttrol+c is pressed on the  keyboard during execution  of the program then it creates keyboard interrupt error this can be handled through  default exception handling . 
+ 
+
+EX:
+	
+try:
+    a=int(input('enter the a  :'))
+    b=int(input('enter the b  :'))
+    print(a/b)
+except ZeroDivisionError:
+    print('you entered  the 0 as dinominator ')
+except ValueError:
+    print(' you entered invaied input')
+except Exception:
+    print('yo entered wrong value')
+except:
+    print('enter the value again ')
+
+print('*****')
+print(' tata bye bye tack care')
+
+	**CUSTOM EXCRPTION**
+        ------------------------------------
+	
+--> in python users also can  throw the exception based on their requirement and that can be  done with the help of the below syntax.
+	SYNTAX:
+			RAISE<EXCEPTION NAME >('MSG')
+
+  &&USER DEFINED EXCEPTION %%
+	-->  these are teh exceptions which are defined by the user based on  it' s recquirement.
+	syntax:
+		class new-exception-name(exception):
+			pass
+					statement block
+			raise new_exception_name ('message')
+
+			ex: 
+				
+                           class python(Exception):
+                                pass
+                           a=10
+                           b=5
+                          print(a/b)
+                          raise python('this is very use full to futer  for python  ')
+
+
+ERROR:
+..............
+	         Traceback (most recent call last):
+                  File "C:/Users/VASUKALYAN/AppData/Local/Programs/Python/Python311/ADV2.py", line 14, in <module>
+                  raise python('this is very use full to futer  for python  ')
+                  python: this is very use full to futer  for python 
+
+
+
+                                    @@ASSERTION ERROR@@
+                                     ------------------------------------------
+
+
+--> it is  a kind of  custom exception which is generated withthe help of assert keyword  during condition check.
+	syntax :
+		assert<condition>,'error message'
+	EX:
+		a=12
+		b=14
+		assert a>b ,'b is gretter '
+		print('a is gretter')
+
+FINALLY:
+.................
+	The try-finally Clause[Block]
+		you can use a finally : block along with a try : block. the finally block is a place to  put  any code that must execute, whether the try-block raised an exception or not. 
+			The syntax
+					finally :
+						print('******')
+					              print('it is not  currect ')
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

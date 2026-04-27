@@ -1,0 +1,1074 @@
+Web Technology 
+
+total six heading tags are there  
+they are :
+
+<h1>---------HEADING TAGS------------</h1>
+        <h1>WEL COME TO WEB PAGE</h1>
+        <H2>WEL COME TO WEB PAGE</H2>
+        <h3>WEL COME TO WEB PAGE</h3>
+        <h4>WEL COME TO WEB PAGE</h4>
+        <h5>WEL COME TO WEB PAGE</h5>
+        <h6>WEL COME TO WEB PAGE</h6>
+
+H1 tag is largest tag 
+h6 tag is smallest tag 
+
+
+Type of Elements 
+
+ 1 ) Block level element 
+  
+ 2 ) Inline element 
+  
+ 1 ) Block level element : These elements will be acquiring entire line as a space it doesn't matter how much the  
+ 
+ content  is there it will be taking whole line 
+
+
+ 2 ) Inline element  : These element will be acquiring the space only how much the data is present in the line and it  
+
+     will be not taking the whole line 
+
+
+
+Text foramtting Tags : 
+
+ <i>italic Tags </i>
+  
+ <b>Bold </b>
+ 
+ <mark>Heghlight Tag</mark>
+
+ <strike>Strike Tags</strike>
+
+<u>Under Line tag</u>
+
+ <sup>a2</sup>
+
+<sub>h 2o</sub>
+
+
+Type of Tags in HTML :
+
+ 1) Paired tags 
+ 
+ 2) Unpaired Tags 
+
+1) Paired tags :
+
+ These tags will be having opening tags and as will as closing tags
+
+ 2) Unpaired Tags 
+
+ These tags will be having only opening tags and there will be no closing tags 
+
+
+
+Types of List:
+
+1) Order Lists:
+
+* These lists will be having contionus sequence.
+
+* Default type of Order list is Numbers.
+
+Types of Order Lists:
+
+1) Numbers(1)(Default)
+
+2) Alphabets(a,A)
+
+3) Roman Numbers(I,i)
+
+eg:		<ol>
+    <li>Rice</li>
+    <li>Dal</li>
+    <li>Oil</li>
+		</ol>
+
+Types of Unorder lists:
+
+1) Disk(Default)
+
+2) Square
+
+3) Circle
+
+eg:-
+
+ <ul>
+
+    <li>Spice</li>
+    <li>Supliment</li>
+    <li>Salad</li>
+    <li>Grains</li>
+		
+ </ul>
+
+
+Attributes:
+
+* It is  add on information to a particular tag.
+
+* Attributes will be written inside the starting tag.
+
+* It give some extra information other than default ones to a tag.
+
+
+Attributes used in ol:
+
+1) Type :
+
+* If we wanted to change the default type of ol which is number to alphabets we will be using type attribute.
+
+   eg:-
+     <ol type="a"
+      <li>Rice</li>
+      <li>Dal</li>
+      <li>Oil</li>
+		</ol>
+
+2) Start :
+
+* If we  want to start from paticular sequesce number or alphabet
+ 
+ eg:-
+	<ol type="a" start="20">
+    <li>Rice</li>
+    <li>Dal</li>
+    <li>Oil</li
+		</ol>
+
+3) Reversed :
+
+* If a seqence has to start from reversed
+
+  eg:-
+
+	<ol type="a" start="20" reversed>
+    <li>Rice</li>
+    <li>Dal</li>
+    <li>Oil</li
+		</ol>
+
+
+Attributes use in ul :
+
+1) type :
+
+* If we wanted to change the default type of ul which is disk to square or circle we will be using type
+
+ eg:-
+	
+	<ul type="square">
+    <li>Spice</li>
+    <li>Supliment</li>
+    <li>Salad</li>
+		</ul>
+
+How to add image:
+
+* Images can be add to the webpage by using
+   "<img>"tag
+* It is unpared Tag
+
+ Attributes in Image tag:
+
+1) src : 
+
+*  src is nothing but a source where will be storing image address or path of an image.
+ 
+ eg:-
+	<img src="./wp4848446-assassins-creed"/>
+
+2) alt :
+
+* alt is alternate Suppose if the image is not loaded properly or image address is not proper in this case,it will 
+
+  display the alternate name for the image.
+
+ eg:-
+	
+   <img src="./wp4848446-assassins-creed"alt="Creed"/>
+
+
+3) height and width:
+
+* If we want to change the size of the image  these attributes are used
+
+* THe value passed for height and width shoud be in pixels or percentage
+
+eg:-
+		<img src="./wp4848446-assassins-creed"alt="Creed" height="500px" width="500px" alt="Pc"/>
+
+20/01/2023	
+
+How to create a Hyper-text ?
+
+hypertext :
+
+ * it is a text where we can use that text to navigate to other web-pages
+
+
+
+Anchor Tag <a></a>
+
+ * it is a paired tags which we used to create hyertext 
+
+
+Attributes used in anchor tag 
+
+1) href : (Hyperlink refernce)
+
+ * it is theplace where we are storing the path of next web which we wanted to visit after clicking on hypertext
+
+ex : <a href="./1794728.jpg" target="_blank">Youtube</a>
+
+
+2) Target : 
+ 
+* By default whenever we click on hyper text it will be opening in the same tab of the browser (target=" _self")
+ 
+* if we want to open the web page in the next tab we will be using this 
+
+  Attribute (target=" _blank")
+
+
+
+how to create a hyper image ?
+ 
+it is a image we can use that image to navigate to other web pages
+
+ex : <a href="./1794728.jpg" target="_blank"><img src="./1794728.jpg" alt="" height="200px" width="200px"></a>
+
+	
+Marquee Tag : 
+
+* it is where we will be using it for advertisement purposes 
+
+* Using this tag we can move the elemnets in all directions with diff behaviors 
+
+
+ Attributes used in marquee tag :
+
+ 1) behavior  : 
+
+ * there are 3 types of the behavior 
+
+   1)  Slide  (the element will start and end at the given direction ) 
+
+   ex : <marquee behavior="slide" direction="left">good morning</marquee>
+       
+
+   2 ) Alternate  :(the element will keep on rebounding in each direction )
+
+   ex :<marquee behavior="alternate" direction="right"> hii..</marquee>
+
+   3) Scroll : ( the element Scrolling or rotating in the given direction )
+
+  ex :  <marquee behavior="scroll" direction="right" scrollamount="100 ">morning</marquee>
+
+2) direction :
+
+ * this attribute decides which direction elements should travel whether it can be left ,right, top, bottom .
+
+3) Scrollamount : 
+
+ * this attribute will decides on how much speed the element has to travell.
+
+ 
+21/01/2023
+
+How to add video/Audio on the web-Pages ? 
+
+Video Tags  : 
+
+ * it is tag where used to add videos 
+
+ * it is a also a inline element 
+
+
+Audio Tags : 
+
+ * it is tag where used to add audios 
+
+ * it is also a inline element  
+
+
+Attributes :  
+
+1) src 
+
+ *  it is an attribute where we will storing the path of the video  
+
+ex : <video src="./image/pexels-mikhail-nilov-6981411.mp4"></video>
+
+2) Controls : 
+
+ * without this attributes there will be no controls visible on the UI 
+
+ * without controls we cannot play the video 
+
+ex : <video src="./image/pexels-mikhail-nilov-6981411.mp4" controls></video>
+
+3) Autoplay : 
+
+ * By default whenever web is opened freshly video will paused we manually have  to play the video  
+
+ * we can change the default by using autoplay 
+    
+ * after using this attributes when the web page is refreshed automatically video will be played 
+
+ * in some web browers you have to use  "Autoplay" attr with " muted" attr 
+
+
+ex :<video src="./image/pexels-mikhail-nilov-6981411.mp4" controls autoplay height="500px" width="100%"></video>
+
+
+
+Tables : 
+
+* it is combination of row and columns 
+ 
+  main parent tag is <table></table>
+
+ there are many child tags used in parent tag table  
+
+1) tr (table row) 
+2) td (table data)
+3) th(table heading )
+
+
+1) tr (table row)  
+if we  create a rows we will be using this tag inside table tag
+
+<table>
+<tr> 
+first row
+</tr>
+ 
+ 2) td (table data)
+
+ suppose if we wanted to create a cell in rows we will be using this tags in tr tag 
+
+
+<table>
+ <tr>
+        <td>Wednesday</td>
+        <td colspan="2">P.t</td>
+        <td>P.T</td>
+    </tr>
+  </table>
+
+
+
+3) th(table heading )  
+ 
+this  tag also can be used in tr tag 
+
+ * this purpose of using this tag is to print the content bold and it should aligned to center of the cell
+
+ * used for main heading in table 
+
+ex :
+<tr>
+
+<th>heading cell 1</th>
+</tr>
+
+
+ attributes used in table : 
+
+1 border 
+
+ * to apply border for the table 
+
+ * the value we pass for the border defines the thickness of the border 
+
+ * min value =0  
+
+eg :<table border="2"></table>
+
+
+2) cellspacing 
+
+* space between the cells is known as cellspacing 
+
+* if we wanted to increase the space btw cells ,cellspacing is used 
+
+ eg : <table cellspacing="2px"></table>
+
+
+3 : cellpadding 
+
+* empty space btw the content and the border is known as cellpadding 
+
+<table cellpadding="2px"></table>
+
+
+attributes used in the th and td : 
+
+1 ) rowspan :
+
+ * this attribute is used for merging of multiple rows  
+
+ eg : <td rowspan="2">content</td>
+
+2 ) colspan : 
+
+ * this attr is used for merging of multiple columns 
+
+eg : <td colspan="2">content</td>
+
+
+Form : 
+
+ * it is used the to take the user data from users 
+
+ * form is the main parent tag 
+
+ * all the children tags or forms elements are inline elements
+
+
+Children tags used in form : 
+
+
+1 ) Label :  
+
+ * it is a tag where we will be using it for naming a textbox so that user will get know what to fill in the textbox  
+
+   eg : <label>Name</label> 
+        <input type="text">      
+
+
+2 )  Input : 
+ 
+ *   its tag used for create textbox on the UI user can this textbox to fill the data 
+
+     eg : <input type=" text">
+
+3 )   textarea : 
+
+ *  it is a tag used to create a textarea but with a big space generally textarea is used for address data  
+
+     eg : <label> Address</label>
+          <textarea></textarea>
+
+4 ) select  : 
+
+ * it is used to create down data in the form for users  
+ 
+ * it is parent tag 
+
+ * child tag used inside this is option tag
+
+ * "option tag" 
+   - it is used to give many option to select for the users in form  
+
+   eg  :  <option>Ind</option >
+
+          <option>Aus</option >
+
+ different type of input  :
+
+  1 : text
+
+  * where the user wants write any text like name   we sholud use this type  
+
+   eg  : <input type="text">
+
+  2  :email 
+
+*  user can only write email address in this text box 
+
+*"@" is mandatory 
+
+eg : <input type="email">
+
+  3  : number
+
+* user can only write numbers in this text box   
+
+eg : <input type="number">
+
+4 : tel  
+ 
+* whenever the user want to fill phone number we can use this type 
+
+  eg : <input type="tel">
+
+ 5 :paasword  
+
+* user can write password in this textbox so that it will not visible
+
+eg :<input type="password">
+
+6  :  file  
+
+if user wants to upload any files in that case we are going to use file 
+
+  eg   :<input type="file">
+
+ 7  : checkbox  
+
+* for eg user wants to select the hobbies  like he is intersested in cricket volleyball and football but not in 
+
+  watching tv he can tick only cricket , volleyball football and leave watching
+
+
+
+ 8 ) radio  : 
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+type of selectors : 
+
+1) Simple selectors 
+
+2) Combinator selectors 
+
+3) Pseudo-class selectors  
+
+
+1) Simple Selectors  : 
+
+We have 5 Type of simple Selectors 
+
+1 : id (#)
+
+2 : class (.)
+
+3 :Universal (*)
+
+4 :tag-name (by tag-name itself)
+
+5 :Group (,)
+
+
+ID Selector (#)  : 
+
+* whenever we want to select one particular element and apply specific style for that element we will be using id 
+
+* id is represent by "#" 
+
+* id is created by using ab attribute "id" inside particular element which you wanted to target 
+
+* while targeting id in css you have prefix # and id_name  
+
+eg : <h1>HEADING 1</h1>
+     
+     <h1 id="a">Heading</h1>
+
+Style .css 
+
+#a {
+
+background :red ; 
+
+}
+
+ Class selectors (.) :
+
+*Whenever we want to select mutiple elements and apply same style for every element we selected in that case will be       
+ 
+ used  
+
+*Class will be represent by " ."
+ 
+*Class can created by using an attribute "class " inside of an elements 
+
+which we wanted to  target
+
+*while targeting class in css you have prefix "." and "class_name" (.class_name)
+
+
+ ex : 
+
+   <h1 class="x">Heading 3</h1>
+
+ Style.css 
+
+.x{
+    background-color:orange ;
+}
+
+
+Universal  Selector (*)
+
+* Whenever we want to select everythung inside a Structure we will be Using Universe Selector  
+
+* using Universal Selector 
+ 
+* Universal Selector is represented by "*" 
+
+*while targeting universal selector,just use "*" and apply style 
+
+it will get applied to the whole page  
+
+
+eg : * {
+        background :black;
+       
+       }
+
+4  :Tag-name Selector : 
+
+*whenever we want to select the elements by tag name this selector is used 
+
+*this selector is always be represented by respected " tagname"
+
+eg : <p>PARAGRAOH</p>
+
+Style.css 
+
+p{
+background : red;    
+}
+
+
+
+Group Selector 
+
+*suppose if we wanted to apply same style for multiple elements  group selectors will be used 
+
+*group selector will represented by ","
+
+
+eg : <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Nihil illum esse, inventore labore minima praesentium numquam placeat, amet quis harum dignissimos, nesciunt debitis pariatur est doloribus eveniet. Cumque, officiis eligendi.</p>
+
+   <h5>hiiiiiii</h5>
+
+   <h4>wsasdrewm </h4>
+
+ 
+Style .css 
+
+p,h5,h4 {
+    color: azure;  
+ 
+        }
+
+ 2 )  Combinator Selectors  
+
+ 1 : Descedant (" ")
+
+ 2 : Child ( > )
+
+ 3 : Adjacent Sibling ( + )
+
+ 4 :General Sibling ( ~ )
+
+
+ 1 : Descedant Selectors  (" "): 
+
+ * it is represented by empty space  
+
+ * this selector will select child element and also grandchild elements whichever we wanted to select 
+
+    
+ eg :  Combinator Selectors.html  
+
+     
+    <Section>
+
+    <div>DIV 1</div>
+
+    <div>DIV 2</div>
+
+    <article>
+
+    <div> DIV 3 </div>
+
+    </article>
+    <span>SPAN 1</span>
+
+     </Section>
+   
+ Style.css   
+
+ section div{
+
+ background-color: azure;
+
+           }
+
+ 2) Child Selector  
+
+ * this selector is represented by (" > ")
+
+ * it is used to select only the child elements 
+
+   eg: style.css  
+ 
+    section >span {
+ 
+    color:chartreuse;
+                  }
+
+   in above example only DIV1 ,DIV2 will be selected because they are the children of selection DIV3 is not selected 
+
+   becsuse it is a grandchild 
+
+
+3) Adjacent Sibling  :
+
+ * it is represented by " + "
+
+ * it is used to target the neighbour element of the particular parent 
+
+ * it will be targeting only the nearest one  
+
+  eg : 
+   <Section>
+    <div>DIV 1</div>
+    <div>DIV 2</div>
+    <article>
+        <div>
+            DIV 3 </div>
+    </article>
+    <span>SPAN 1</span>
+</Section>
+ 
+<div>DIV 4</div>
+
+ Style.Css
+ 
+ section+div{
+background-color: aqua;
+
+}  
+  
+  in above example DIV1 DIV2 will not be selected ,only DIV3 will be selected because it is nearest to the Section
+
+ 4 : General Sibling  
+
+ * it is represented by " ~ "
+
+ * it is used to target every neighbour to the respected element 
+
+  eg : 
+ 
+    <Section>
+    <div>DIV 1</div>
+    <div>DIV 2</div>
+
+    <article>
+        <div>
+            DIV 3 </div>
+    </article>
+    <span>SPAN 1</span>
+</Section>
+<div>DIV 4</div>
+<div>DIV 5</div>
+
+
+  Style.Css
+ 
+   section~div{ 
+
+   background-color: aqua;
+
+              }  
+
+ in above example DIV1 DIV2 will not be selected , DIV3 & DIV4 will be selected because it is neighbour of the Section
+ 
+
+3 ) Pseudo-class selectors  : 
+
+ * All the pseudo class selectors will be represented by prefix " : "
+
+ 1) :link 
+
+ 2) :active
+
+ 3) :visited
+
+ 4) :hover
+
+
+ * All the pseudo class selectors will be only applied hypertext excert " :hover " property
+
+ * hover property can be applied to any element 
+
+ 1)  :link  
+
+ * When the hypertext is created the default link color of hypertext will be blue .
+
+ * link is also consider unvisited 
+
+ *if we wanted to change default color :link will be used  
+
+  eg :  <a href="./2ndtable.html">Downlaod</a>
+
+    style.css 
+
+      a:link{
+             color: brown;
+        }
+
+ 2) :active 
+ 
+ * After clicking on the hypertext the default color of the hypertext is red  
+
+ * if we wanted to change the default color of active  :active will be used 
+ 
+ eg : style.css 
+ 
+            a:active{
+ 
+             color: rebeccapurple;
+        }
+           
+ 3) :visited
+
+ * this selector will get applied only when the web pages is visited by the user 
+
+ * the default color of visited is " purple "
+
+ * if we wanted to change the default color of visted will be used 
+
+  eg : style.css 
+
+     a:visited
+          {
+            color: black;
+              }
+
+4) :Hover 
+
+ * this is a type of pseudo class selector where we can apply for all  the element.
+ 
+ *when the mouse cursor is over the element all the styles will be applied when the mouse cursor is not on the
+ 
+  element all the style will go off
+
+ eg : a:hover{
+            background-color: red;
+            border-radius:2px ;
+        }
+
+
+
+Background properties : 
+
+ 1) Background color :  this property is used to apply background color for the element  whichever you choose 
+
+ ex : h1{
+
+        background-color  : orange;
+       }
+  
+ 2) Background-image : this property is used to add background image to the selected element the value for this 
+
+  property must be url(" path an image")
+
+
+ex: section {
+
+     background image:url("path of an image")
+
+}
+
+Background-repeat : 
+
+ 1) by default if you add background-image ,image will be repeating we can control that by using this property 
+
+ 2) the values for this property is no-repeat ("repeat-x",repeat-y("y-axis")
+
+ eg: section {
+
+        back-ground image:url("path of an image")
+       
+        background-repeat :no-repeat;
+    
+             }  
+
+Background-size : 
+
+ if youwant to image your bakcground image size this property is used 
+
+ the values are cover, contain, auto 
+
+ 
+  section {
+ 
+          background-size:contain or cover or auto
+
+          }
+
+
+Background position 
+
+  if  we want mange the position of the background images.
+
+  default value for this property is left 
+
+  values are "right","left","top","bottom","center"
+
+ 
+ Background attachment 
+
+ if we want to fix the the background this property is used 
+
+ values are scroll or fixed
+
+ scroll is the default value 
+
+ section {
+          background-image: url ("path of an image")
+          background-attachment : scroll    }
+
+
+Gradients  : 
+
+ these are  the combination of the of an multiple colors wehave two types of gradients
+ 
+ 1) linear gradiant
+ 
+ 2) radial gradiant 
+
+  1) linear gradiant :the color will start from top of the  UI (user interfaces)
+
+  we can give n number of colors 
+
+  by default color will start  from the top if we want changes we have pass the first value as to right   or to left 
+
+or to top or to bottom 
+
+  2) radial gradiant  :  the color will start from center of the UI 
+
+   we can give n number of values 
+
+ eg  : section {
+
+             height:100vh ;
+             width : 100% ;
+
+               }
+
+ 
+  
+ 
+
+
+
+
+
+Border properties :
+
+Border-width  : 
+
+ * this property is used to gives the thickness of the  border
+
+ * this value we use is pixels " px " 
+
+ eg :  section {
+      
+             border-width: 10px;  
+           
+ }
+
+border-style  :
+
+ * this property is used to different style for the border 
+
+ * we have solid , dashed, dotted double grove 
+ 
+  eg :   border-style: double;
+ 
+
+border-color  : 
+
+ * this property is used give color to the border 
+ 
+  eg  :  background-color: bisque;
+
+Border  :
+
+ * by using this property you can use  all the properties  at once like width, sytle,color .
+
+ * it will take 3 value " width sytle color"
+
+ * you can target one particular side of the border and apply diiferent styles. 
+
+
+  eg :      border-top: 2px solid orange;
+
+            border-bottom: 2px solid orange;
+
+            border-left:2px solid white;
+
+            border-right: 2px solid white;
+ 
+Border radius : 
+
+ * to apply some curve on each edge of the border 
+
+ * you can values 
+
+
+text property : 
+
+            text-align: center;
+
+            text-decoration:line-through;  for line striking we use this property  
+
+            text-transform: uppercase;
+
+            word-spacing: 20px ;
+
+            letter-spacing: 10px;
+
+            line-height: 30px;
+
+            text-shadow: 2px 2px 2px red;
+
+
+
+
+  Position : absolute    :-  it is used to overlap elements
+
+                             it's always start from parent position it doesn't matter about other element .
+
+ 
+  position: relative;    its is used to overlap elemnet
+
+                         it postion relative it's start  from its own position 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,874 @@
+COMPREHENSIONS:--
+===============
+
+LIST COMPREHENSION:--
+
+     List comprehension is an elegant way to define and creat list based on existing iterables[collection DT]
+>>Syntax : var = [expression for var in iterable[if condition to filter]]
+>>Here var acts as a carrier to carry one element after another from the mensioned iterable.
+>>It can identify when it receives a string or a tuple and work on it like a list .
+>>List comprehensions can utilize conditional statements to modify(filter).
+
+EX:--
+
+NORMAL WAY:
+--------------
+l=[]
+for num in range(1,11):
+    l.append(num)
+print(l)
+
+BY USING LIST COMPREHENSION:
+---------------------------------
+
+l=[num for num in range(1,11)]
+print(l)
+
+*) Write a progarame to add alphabets from a to z in the form of a list.
+
+NORMAL WAY:
+--------------
+
+l=[]
+for asci in range(ord("a"),ord('z')+1):
+    l.append(chr(asci))
+print(l)
+
+BY USING LIST COMPREHENSION:
+---------------------------------
+
+l=[chr(asci) for asci in range (ord("a"),ord('z')+1)]
+print(l)
+
+
+SET COMPREHENSION:--
+
+  Set comprehensions are similer to list comprehensions 
+
+
+
+*) Write a progarame to add all even numbers from 1 to 20 in form of list by using comprehensions.
+
+l=[ num for num in range(1,21) if num%2==0]
+print(l)
+
+EXAMPLE2   wap to print all the alphabets accept vowels
+--------------------------------------------------------
+l=[]
+for asci in range (ord('a'),ord('z')+1):
+    if chr(asci) not in 'aeiou':
+        l.append(chr(asci))
+print(l)
+
+print([ chr(asci) for asci in range(ord('a'),ord('z')+1) if chr(asci) not in 'aeiou'])
+
+
+
+example 3  wap to add all the words from the sentence into a list only if the word is of even lengeth
+------------------------------------------------------
+
+
+s='if you are good at something, never do it for free of cost'
+l=[]
+for word in s.split():
+    if len(word)%2==0:
+        l.append(word)
+print(l)
+
+print([ word   for word in s.split()  if len(word)%2==0])
+
+
+IN LINE (IF ELSE)
+-----------------
+SYNTAX----> True_statement if<data/condition
+
+print   (  (3:if cond true statement) (2 if condition)      (4:else) (5:else cond false statement)    (1:for condition)   )
+
+ex-4   wap to create a list [1,2000,3,4000,5,6000...............20000]
+----------------------------------------------------------------------
+
+l=[]
+for num in range (1,21):
+    if num%2==0:
+        l.append(num*1000)
+    else:
+        l.append(num)
+print(l)
+
+print([num*1000 if num%2==0 else num for num in range(1,21)])
+
+
+ex5 wap to add all the words from the string into a list add them in reverse if the len is odd
+----------------------------------------------------------------------------------------------
+s='if ypu are good at something, never do it for free of cost'
+l=[]
+for word in s.split():
+    if len (word)%2==0:
+        l.append(word)
+    else:
+        l.append(word[::-1])
+print(l)
+
+print([word if len(word)  % 2==0 else word[::-1] for word in s.split()])
+
+
+ex6======wap to add no from 1-10
+-----------------------------------------
+
+s=set()
+for num in range (1,11):
+    s.add(num)
+print(s)
+
+print({num for num in range(1,11)})
+
+
+
+l=[10,20,30,40]
+for l[-1] in l:
+    print(l[-1])
+    
+
+l='hello'
+for l[-1] in l:
+    print(l[-1])
+TypeError: 'str' object does not support item assignment
+
+
+
+l={1,2,3}
+for l[-1] in l:
+    print(l[-1])
+TypeError: 'set' object does not support item assignment
+
+
+#create a list of all the elements which are divisiable by 3 from givin list
+l=[1,2,3,45,76,88,99,328]
+new=[]
+for num in l:
+    if num %3==0:
+        new.append(num)
+print(new)
+
+print([num for num in l if num %3==0])
+
+#create a list of element which are starting with particular char.
+s='python programing language'
+char=input('enter char:')
+new=[]
+for word in s.split():
+    if word[0]==char:
+        new.append(word)
+print(new)
+
+print([ word for word in s.split()  if word[0]==char])
+
+
+dictionary comperhension
+----------------------------
+
+* its easy way of cunstructing a dict in a single line based on comprehensions.
+* syntax:{key:value for var in iterable [if condition to filter]}
+* here the expresion should be in key : value pair,so key should follow all its characters 
+
+
+#dict comprehensions
+# wap to cretae a dict with word as the key and len of word as value using a dict comprehension
+s='early birds gets the worm'
+d={}
+for word in s.split():
+    d[word]=len(word)  #d[key]=value
+print(d)
+
+print({ word:len(word) for word in s.split()})
+
+
+#words starting with 'e'or 't' only added to the dict
+s='early birds gets the worm'
+d={}
+for word in s.split():
+    if word[0] in 'et':
+        d[word]=len(word)  #d[key]=value
+print(d)
+
+print({ word:len(word) for word in s.split() if word[0] in 'et'})
+
+
+
+#create a dict with character and its ascii values
+#char='nandeep'
+#print({char : ord(char)})
+
+
+
+#wap to add char and count of character to a dict
+s='malayalam'
+new={}
+for char in s:
+ new.update({char:s.count(char)})
+print(new)
+
+print({ char:s.count(char) for char in s})
+
+
+#char whose acsii values are eanding with even nu
+
+s='malayalam'
+new={}
+for char in s:
+    if ord (char)%2==0:
+        new.update({char:s.count(char)})
+print(new)
+
+print({ char:s.count(char) for char in s   if ord (char)%2==0})
+
+
+#wap to create a dict with only repeated char of special string as key and its count as value
+s='hello world'
+d={}
+for char in s:
+    if s.count(char)>1:
+        d.update({char:s.count(char)})
+print(d)
+
+print({char:s.count(char) for char in s  if s.count(char)>1})
+
+
+
+#wap to reverse the values in dict if the values is of type string
+data={1:'10',2:20,3:3j,4:'hi',5:'hello'}
+new={}
+for key,value in data.items():
+    if type(value)==str:
+        new.update({key:value[::-1]})
+print(new)
+
+print({ key:value[::-1]for key,value in data.items()  if type(value)==str})
+
+
+
+#10qcreate adict whose value is more than 200
+fuel='diesel,petrol,kerosene,oil'
+prices='101,108.32,70.4,115.53'
+fuel=fuel.split(',')
+prices=prices.split(',')
+new=dict(zip(fuel,prices))
+d={}
+for key,value in new.items():
+    if float(value)>100:
+        d.update({key:value})
+print(d)
+
+fuel='diesel,petrol,kerosene,oil'
+prices='101,108.32,70.4,115.53'
+
+print({ key:value for key,value in dict(zip(fuel.split(','),prices.split(','))).items() if float(value)>100})
+
+LAMBDA FUNCTIONS/ANONYMOUS FUNCTION
+-----------------
+
+*LAMBDA FUNCTION
+*MAPS
+*FILTERS 
+
+
+LAMBDA FUNCTION-
+----------------
+*AN ANONYOUMS FUNCTION IS A FUNCTION THAT IS DEFINED WITHOUT A NAME
+*WHILE NORMAL FUNCTION ARE DEFINED USING THE DEF KEYWORD IN PYTHON ANONYMOUS FUNCTION ARE DEFINED USING THE LAMBDA KEYWORD 
+*SYNTAX lambda arg1,arg2,...........argn:expression
+
+# normal function
+def square(n):
+    return n**2
+print(square(2))
+print(square(5))
+
+#lambda function
+square=lambda n:n**2
+print(square(2))
+print(square(5))
+
+#lambda function
+square=lambda n:n**2
+print(square(2))
+print(square(5))
+
+
+# define a fun which can take 2 num and return the sum of the num
+def add (a,b):
+    return a+b
+print(add(1,2))
+print(add(3,4))
+
+add=lambda a,b:a+b
+print(add(1,2))
+print(add(3,4))
+
+# define a fun which can takea  STRING and return the last character from the string
+def sent (string):
+    return string[-1]
+print(sent('bangalore'))
+
+sent=lambda string:string[-1]
+print(sent('bangalore'))
+
+
+
+#wap to sort the list based on the  last character  of the string**********************************(imp)
+def last_char(string):
+    return string[-1]
+
+l=['CAT','dog','apple','cat','dog','APPLE','BANANNA']
+l.sort(key=last_char)
+print(l)
+
+
+
+
+
+
+
+
+map( ):--
+======
+
+
+>>map applyes a function to all the items in an input list(iterable)
+>>syntax:--map(function_to_apply,list_of_inputs)==>object.
+>>map() will will aply first lambda function to the elements to the elements of the arguments
+     lists,..i.e it first applyes to the elements with the 0th index,then to the elem3ents with the first 
+    index until the nth index is reached
+>>If the length of the iterables is not same,the length of map object is considerd as
+shortest lenmgth of all iterables.
+
+
+
+ex:--
+
+#  define a function which can take a number and cube it.
+
+def cube(num):
+    return num ** 3
+cube = lambda num: num**3
+n=[1,3,4,5,21]
+obj = map(cube, n)
+print(list(obj))
+
+o/p:--   [1, 27, 64, 125, 9261]
+
+
+# define a function which takes a number and adds 1000 if a even number passed
+ and adds 2000 if a odd number is passed.
+
+def dumb(num):
+    if num % 2==0:
+        return num + 1000
+    else:
+        return num + 2000
+data = [1, 2, 3, 4, 5, 6, 7, 8, 9,10]
+
+obj = map(dumb,data)
+print(tuple(obj))
+
+o/p:--(2001, 1002, 2003, 1004, 2005, 1006, 2007, 1008, 2009, 1010)
+
+
+# wap to creat a list of numbers by taking number as comma seperated string
+
+string = '1,2.23,23,535,634,634,234.23'
+data = string.split(',')
+def converter(item):
+    if item.isdigit():
+        return int(item)
+    else:
+        return float(item)
+obj = map(converter, data)
+print(list(obj))
+o/p:--[1, 2.23, 23, 535, 634, 634, 234.23]
+
+# wap to remove all the strings which are odd length from the senrence
+ and add into a list
+
+s = "jack and jill went up the hill"
+l = s.split()
+def odd_len(word):
+    if len(word)%2==0:
+        return word
+obj = map(odd_len,l)
+print(list(obj))
+o/p:--['jack', None, 'jill', 'went', 'up', None, 'hill']
+
+
+s = "jack and jill went up the hill"
+l = s.split()
+def odd_len(word):
+    if len(word)%2==0:
+        return word
+obj = filter(odd_len,l)
+print(list(obj))
+
+o/p:--['jack', 'jill', 'went', 'up', 'hill']
+
+
+
+filter():--
+=======
+
+>>the filter() class in python takes in a function and an iterable asarguments
+>>This offers an elegant way to filter out all the elements of a sequence,
+   for which the function returns TRUE.
+>>filter creates a object of element of elements for which a function returned value
+   will be true.
+>>Syntax:filter(func,iterable)==>object
+
+note:-
+>>Unlike map(),onlyone iterable is required.
+>>Also as only one iterableis required it implicit that func must only take one argument
+>> filter passes each element in the iterable through func and returns only the once that evaluated to true.
+
+
+
+package archetecher:--
+==================
+    
+
+
+
+modules:=--
+
+>>a moduel is a file consisting of python code.
+>>It can have functions,classes,and variables.
+>>Any python file can be referenced as amodue.
+
+Types of modules:--
+
+1.Built in modules:
+    a.predefined modules
+    b.ex:re(regular expression),itertools,collections copy
+2.user defined modules:
+    a.Created by user.
+    b.Can be accessed by using import statement.
+    c. Syntax: import module name
+
+
+Import-keyword:--
+
+>> Used to import module in any programs.
+>> It can be written any where in the module.
+>> Any number of modules can be imported in amodule.
+
+        Syntax: import module_name
+
+
+from -keyword:--
+
+>>It ios used when we need to import some module from different packege.
+
+    syntax:--
+
+                         *   from module_name import function
+	          *    from package_name import module_name	
+	          *    from package_name.Module_name import funtion.	
+
+
+
+
+
+
+from My.First import useful_code as uc 
+
+uc.spam()
+
+uc.display()
+
+
+l= [1 , 2, ,3 ,4 ,5]
+
+
+import numpy as np
+
+res = np.product(l)
+
+print(res)
+
+
+as-key word:--
+==========
+
+
+>>Used to give an alias name for the modules as well as function.
+
+Syntax:--
+> from module_name import function as alias_name
+> from package_name import module name as alias_name.
+>prom package_name .module_name import function as alias_name
+
+
+
+File  Handling:---
+============
+
+
+>Syntax to open a file.
+>Modes
+>file attributes and methods.
+>methods to reed from file.
+>methods to write into a file.
+>tell( ) and seek
+
+
+
+>Syntax to open a file:----
+------------------------
+>Files are named locations on disk to strore related information.
+>When we want to reed from or write to a file ,we need to open it first.
+>When we are done,it needs to be closed so that the recorces that are tied with the file are freed.
+>Hence,in python, a file operations takes place in the following order:
+            Open a filoe
+             Read or write (perform operatiuon)
+             close the file
+
+>In python,files can be opened in two ways:
+              Without context manager;
+                        file_obj(filename,mode)
+               With  context manager
+                   with open(filename,mode)as file_obj:
+                             pass
+
+
+Note:--
+-----
+
+       When we open file without context manager,then we need  to close the file explicity.But with context
+manager,we can just exit out of the block to close the file.
+
+
+
+>Modes:--
+---------
+
+There are four different methods(modes) for opening a file:
+
+>"r"-Read(Default value).Opens a file for reading,error if the file does not exist.
+>"a"-Append.Opens a file for appending,creates the file if it does not exist In this mode the data present in previously is preserved.
+>"w"-Write opens a file for writing,creates the file if it does not exist(overrides the content of the file if already exists)
+>"x"- Creates-creates the specified file ,returns an error  if the file exists
+
+
+File Attribute:--
+==========
+
+>file.closed: returns true if file is cloused ,false otherwise.
+>file.mode: returns acc3ess mode with which file was opened.
+>file.name: Returns name of the file.
+>file.readable():Return True if file is opened in read mode.
+>file.writable(): Returns True if file opened in write mode.
+>file.close():
+
+ex:--
+
+
+f_path = r'"C:\Users\mullapudi prakash\OneDrive\Desktop\txt.txt"'
+
+obj = open(f_path)
+print(obj.mode)
+print(obj.name)
+print(obj.closed)       #false
+print(obj.readable())
+print(obj.writable())
+print(obj.close())         #closeing a file
+print(obj.closed)
+
+
+Reading a file:--
++++++++++++
+
+>By default files will be opend in"r" mode.
+Syntax:
+                 file = open("demo.txt",'r')
+                 with open("demo.txt") as file
+
+>Methods to  perform read operation.
+
+    read()
+    readline()
+    readlines()      
+
+
+>read():Reads the data from startingm to ending of the file:
+   with open("demo_text") as file:
+            print(file)
+
+
+>readline():Reads a single line from the file:
+      with open ("demo_text") as file:
+            print(file.readline())
+
+>readlines():Returns enteir text in the form of list seperatiung each line in the form of an elenment.
+ file = open("demo.text", "r")
+      print(file.readlines())
+
+ex:--
+
+f_path=r'"C:\Users\mullapudi prakash\OneDrive\Desktop\demo.txt"'
+with open(f_path,'r') as file:
+    print(file.read())
+    print(file.readline(),end='')
+    print(file.readline(), end='')
+    print(file.readlines())
+
+
+
+tell(): Returns the current position of the cursore(pointer ) in the file.
+
+
+speak(): navigates to specified files
+
+
+
+*)WAP to  calculate number of lines in a file
+
+
+
+*)to check count of words in a line
+
+with open('sample') as file:
+    for line in file:
+        words = line.split()
+        print(len(words))
+
+*)to check how meny vowels present in a line.
+
+with open('sample') as file:
+    for line in file:
+        count = 0
+        for char in line:
+            if char in 'aeiouAEIOU':
+                count+=1
+        print(count) 
+
+*)WAP to calculate the number of words which are srarting with a uppercase alphabet in each line
+
+
+open('sample') as file:
+    for line in file:
+        count=0
+        words = line.split()
+        for word in line:
+            if 'A' <=word[0]<='Z':
+            #if word in 'ABCDEFGHIJKLMNOPQRSTUVWXYZ':
+                count+=1
+        print(count)
+
+
+
+*)WAP to calculate the number of blank empty lines in a file
+
+count=0
+with open('sample') as file:
+    for line in file:
+        if line.strip() == '':
+            count+=1
+print(count)
+
+
+Writing into a file:--
+===============
+
+>To write  we need to use "w" mode or "a" mode.
+>Syntax:__
+                    file = open ("demo.tesxt")
+                    with open("demo.txt:","w") as file:
+
+
+>Methods to perform write  operation:
+
+   write(): writes the data ito the file.
+                    data must be string.
+                  returns the number of charecters written in  a file
+
+
+writelines():write an iterable data into file.(list,tuple,dictionary)
+                       > data must be string as its element
+                        ?>return none.        
+
+
+
+
+
+
+
+
+
+
+
+CSV_FILEHANDLING:--
+
+>>CSV(comma seperated values) is a simple file formate used to store tabular data such as a 
+     spreadsheet or a database.
+>>a CVS file stores tabular data (numbers and text) in plain text .
+>> each line fo a file is a data record .
+>> each records consists of one or more fields,seperated by commas.
+
+For working CSV files in python ,there is an inbuilt module  named CSV .
+
+    i.e import csv.
+
+there are two methods:--
+
+   >>cvs.reader(csv_file)
+   >>cvs.DictReader(csv_file)
+
+Using reader ():__with open(csv_file"r") as file:
+
+Note:-- row is iterator object which holds each data record in the form of python list.
+
+Using DictReader:-- with open(filename,"r") as cvs_file:
+                                            rows = csv.DictReader(csv file)
+
+Note:-- rows iterator object which holds each data record in the form of python dictionary.
+
+
+
+# reading from a csv file using reader function from csv module
+ex:--
+
+from csv import reader
+with open('demo') as file:
+    file_obj = reader(file)
+    for line in file_obj:
+        print(line)
+
+o/p:--
+
+['name', 'id', 'age']
+['tharun', '2', '24']
+['venky', '3', '26']
+
+
+
+# reading from a csv file using DictReader function from csv module
+
+
+from csv import DictReader
+with open('demo') as f:
+    file_obj = DictReader(f)
+    for line in file_obj:
+        print(line)
+
+o/p:--
+
+{'name': 'tharun', 'id': '2', 'age': '24'}
+{'name': 'venky', 'id': '3', 'age': '26'}
+
+
+#WAP to get candidates id whose file is empty..
+from csv import DictReader
+with open('demo') as f:
+    file_obj = DictReader(f)
+    file = DictReader(f)
+    for line in file:
+        for key,value in line.items():
+            if value=='':
+                print(line['id'])
+
+
+
+
+SERIALIZATION:--
+
+>>serialization is a process of converting a data structure into linear form (byte code) that can be sorted 
+or transmitted over a network.
+
+>> Uses for Serialization:
+
+> sending the object to a remote aplication by using a web serviese
+> Passing an object from one domine to another
+> Passing an objedct through a firewall as JSON or XML string
+> Maintaining security or user-specific information across applications
+
+
+
+DESERIALIZATION:--
+
+>>The process of converting a bite code back to the original data type  is called Deserialization.
+
+
+JSON-Java Script Object Notation:---
+
+> A lightweight data format used for data interchanges which can easily be read and written by humans
+> It is written in independent text format
+> JSON is most commonly used for client server communication because :
+            It is human readable,
+            Easy to read or write,
+            It is language independent.
+
+
+
+SERIALIZING DATA IN PYTHON:--
+
+>>Json module in python provides two methods to serialize python objects into JSON format
+
+> json.dumps(): Serialize any python object into json formatted string returns it
+            syn:--json.dumps(object)
+
+
+ex:--
+
+import json
+'''a = [1,3,6.7,46,56]
+b = json.dumps(a)
+print(b,type(b))'''
+
+
+data = {
+    'tharun':"name",
+    '23':'age',
+    '023874953':'mb.no'
+}
+print(data,type(data))
+
+new_obj = json.dumps(data)
+print(new_obj,type(new_obj))
+
+
+o/p:-
+
+{'tharun': 'name', '23': 'age', '023874953': 'mb.no'} <class 'dict'>
+{"tharun": "name", "23": "age", "023874953": "mb.no"} <class 'str'>
+
+
+
+json.dump(): Writes python object as json formatted data into a file 
+File type can be anything including text,json or even binary file
+   syn: json.dump(object,file)
+
+
+ex:--
+
+import json
+data = {
+    'tharun':"name",
+    '23':'age',
+    '023874953':'mb.no'
+}
+with open('ola.json','a') as file:
+    json.dump(data,file)
+    file.write('\n')
+o/p: in ola.json
+{"tharun": "name", "23": "age", "023874953": "mb.no"}
+
+
+
+DESERIALIZING DATA IN PYTHON:--
+
+>> JSON module  in python provides to methods to deserialize
+
+json.loads(): deserializes json formatted string into pyhton object and returns it 
+syn:--  json.loads(object)
+
+
+json.load(): used to read json object as python object from a file Deserializes json 
+formatted string in the file and returns it
+syn:-        json.load(file)
